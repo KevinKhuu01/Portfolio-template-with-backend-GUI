@@ -1,0 +1,494 @@
+/*
+  Portfolio styles. A clean academic look: Helvetica Neue, 1000px content width, #34495E section
+  headings with a thin underline, quiet grey dates, lowercase centred menu.
+*/
+
+:root {
+  --color-text: #212529;
+  --color-muted: #888888;
+  --color-secondary: #666666;
+  --color-heading: #34495e;
+  --color-accent: #ad0940;
+  --color-link: #2e78b7; /* links everywhere, including the menu */
+  --color-rule: #eeeeee;
+  --color-tag-background: #f4f4f4;
+  --color-background: #ffffff;
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+a { color: var(--color-link); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+p { margin: 0 0 12px; white-space: pre-line; }
+
+/* ---------- Landing: description on the left, headshot on the right ---------- */
+
+#landing {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 40px;
+}
+
+.landing-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 32px; /* "xx-large", as on the reference site; children scale from it */
+}
+
+.landing-name { font-size: 83%; font-weight: 900; line-height: 1.2; }
+.landing-role { margin-top: 5px; font-size: 65%; line-height: 1.3; }
+
+.landing-details {
+  margin-top: 15px;
+  font-size: 55%;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.contact-links {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  font-size: 50%;
+}
+
+.contact-links li:not(:last-child)::after {
+  content: "·";
+  margin: 0 8px;
+  color: var(--color-muted);
+}
+
+/* In the header, one link per line: a dark label followed by the blue link. */
+.landing-text .contact-links { display: block; margin-top: 16px; font-size: 55%; font-weight: 300; line-height: 2.1; }
+.landing-text .contact-links li { margin: 0; }
+.landing-text .contact-links li::after { content: none; }
+.landing-text .contact-links a { font-weight: 400; }
+.contact-label { color: var(--color-text); font-weight: 400; }
+.contact-link-separator { margin: 0 14px; color: var(--color-muted); }
+
+/* script.js sets the photo's width to the text column's height on wider screens,
+   so the square photo runs from the top of the name to the bottom of the last link row. */
+.headshot { flex: 0 0 auto; width: 33%; max-width: 300px; }
+.headshot img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+
+/* ---------- Menu ---------- */
+
+/* The menu sticks to the top of the window while scrolling (script.js adds .is-stuck for the shadow). */
+#menu {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 25px 0;
+  padding-top: 4px;
+  background: var(--color-background);
+  transition: box-shadow 0.15s;
+}
+
+#menu.is-stuck { box-shadow: 0 8px 8px -8px rgba(0, 0, 0, 0.18); }
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Thin grey lines above and below the whole menu; the hovered or current item shows a blue segment on the bottom one. */
+.menu-list { row-gap: 6px; font-size: 18px; border-top: 1px solid #d5dbe1; border-bottom: 1px solid #d5dbe1; }
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.menu-item:hover,
+.menu-item:focus-within,
+.menu-item.is-open,
+.menu-item.is-current,
+.menu-item:has(> a[aria-current="page"]) { border-bottom-color: var(--color-link); }
+
+.menu-list a:hover, .menu-list a:focus-visible { text-decoration: none; }
+.menu-dropdown a:hover, .menu-dropdown a:focus-visible { background: var(--color-tag-background); }
+
+.menu-list a {
+  display: block;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.menu-list a[aria-current="page"] { color: var(--color-text); }
+
+/* Items with a dropdown are a button (name plus a small ▾) that only opens the list. */
+.menu-dropdown-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-dropdown-caret { display: inline-block; font-size: 0.75em; line-height: 1; transition: transform 0.15s; }
+.menu-item.is-open .menu-dropdown-caret { transform: rotate(180deg); }
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 50;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  transform: translateX(-50%);
+  background: var(--color-background);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.menu-dropdown a { padding: 6px 16px; text-align: center; }
+
+.menu-item.is-open > .menu-dropdown { display: block; }
+
+/* The small "Menu" bar is only used on phones (see the phone styles at the bottom). */
+.menu-compact { display: none; }
+
+/* Home page sections that link to the transcript or resume page */
+.page-link-separator { margin: 0 8px; color: var(--color-muted); }
+
+/* ---------- Sections ---------- */
+
+/* Leave room for the sticky menu when jumping to a section. */
+.portfolio-section { scroll-margin-top: calc(var(--menu-height, 60px) + 12px); }
+
+.section-heading {
+  margin: 35px 0 8px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-heading);
+  border-bottom: 1px solid var(--color-heading);
+}
+
+.subheading {
+  margin: 18px 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Entries: positions, experience, awards, projects */
+.entry { margin: 14px 0; }
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.entry-title { font-size: 18px; font-weight: 700; }
+.entry-dates { color: var(--color-muted); font-size: 0.9em; white-space: nowrap; }
+.entry-organization { color: var(--color-secondary); font-style: italic; }
+.entry-description { margin: 4px 0 0; }
+.entry-meta { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.entry-meta-separator { color: var(--color-muted); }
+.entry-link { font-size: 0.9em; }
+.entry-bullets { margin: 4px 0 0; padding-left: 20px; }
+
+/* Interests list in About Me */
+.interest-list { margin: 0; padding-left: 20px; }
+
+/* News / updates */
+.news-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  column-gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.news-date {
+  color: var(--color-muted);
+  font-size: 0.9em;
+  white-space: nowrap;
+  text-align: right;
+  padding-top: 1px;
+}
+
+.news-text { white-space: pre-line; }
+
+.news-toggle {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.news-toggle:hover { text-decoration: underline; }
+
+/* Tech stack */
+.tech-row {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  column-gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.tech-category { font-weight: 700; }
+/* Tiles keep their own height even when the row is taller. */
+.tech-values { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+
+.tech-tag {
+  background: var(--color-tag-background);
+  border-radius: 3px;
+  padding: 1px 8px;
+  font-size: 0.9em;
+}
+
+/* Courses */
+.course-row { padding: 8px 0; border-bottom: 1px solid var(--color-rule); }
+.course-header { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+.course-code { font-weight: 700; }
+.course-term { margin-left: auto; color: var(--color-muted); font-size: 0.9em; white-space: nowrap; }
+.course-description { margin: 2px 0 0; color: var(--color-secondary); }
+
+/* Course map: one row per term, each course a colour-coded box. Colours follow the academic map. */
+.course-map-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 14px;
+  padding: 0;
+  font-size: 0.9em;
+  color: var(--color-secondary);
+}
+
+.course-map-legend li { display: flex; align-items: center; gap: 6px; }
+.course-map-swatch { display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 3px; }
+
+.course-status-transfer { --course-color: #dbe7fb; --course-edge: #8fb0e3; }
+.course-status-complete { --course-color: #dcefd6; --course-edge: #93c487; }
+.course-status-in-progress { --course-color: #e6ddf3; --course-edge: #a993cf; }
+.course-status-registered { --course-color: #fdf0c8; --course-edge: #e5c662; }
+.course-status-planned { --course-color: #f8dddd; --course-edge: #e0a0a0; }
+.course-map-swatch, .course-map-course { background: var(--course-color); border-left: 3px solid var(--course-edge); }
+
+.course-map-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  column-gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.course-map-term { display: flex; flex-direction: column; font-weight: 700; font-size: 0.95em; padding-top: 6px; }
+.course-map-term-note { font-weight: 400; font-size: 0.85em; color: var(--color-muted); }
+
+.course-map-courses {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.course-map-course {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.course-map-code { font-weight: 700; }
+.course-map-title { color: #333333; }
+.course-map-prior-title { margin-top: 28px; }
+.course-map-prior-note { color: var(--color-secondary); margin-bottom: 4px; }
+
+/* ---------- Transcript page ---------- */
+
+.transcript-note { color: var(--color-muted); font-style: italic; }
+
+.transcript-group { margin-top: 32px; }
+/* A divider line between schools or groups on the transcript page. */
+.transcript-group + .transcript-group { margin-top: 44px; padding-top: 28px; border-top: 1px solid #d5dbe1; }
+.transcript-group-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.transcript-group-title { margin: 0; font-size: 24px; font-weight: 500; color: var(--color-heading); }
+.transcript-group-gpa { font-size: 18px; font-weight: 500; color: var(--color-heading); }
+.transcript-group-subtitle { color: var(--color-secondary); }
+.transcript-term { margin-top: 20px; }
+
+.transcript-term-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.transcript-term-header .subheading { margin: 0 0 4px; }
+.transcript-term-badges { display: flex; align-items: baseline; gap: 10px; }
+.transcript-term-gpa { color: var(--color-muted); font-size: 0.9em; }
+
+.transcript-badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--color-tag-background);
+  color: var(--color-secondary);
+  font-size: 0.8em;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+.transcript-table { width: 100%; border-collapse: collapse; }
+
+.transcript-table th,
+.transcript-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: top;
+}
+
+.transcript-table th { color: var(--color-muted); font-weight: 500; font-size: 0.9em; }
+.transcript-table .column-number { text-align: right; width: 80px; }
+.transcript-table .column-code { width: 110px; white-space: nowrap; }
+.transcript-table .column-grade { font-weight: 500; }
+
+/* Link to the original transcript PDFs, under the page heading */
+.transcript-documents-link { margin: 4px 0 8px; }
+
+/* "Back to main page" at the bottom of the transcript and resume pages */
+.back-link { margin: 40px 0 0; }
+
+/* ---------- Resume page ---------- */
+
+.resume-download { margin: 8px 0 16px; }
+
+
+/* ---------- Footer ---------- */
+
+#footer {
+  margin: 75px 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+#footer .contact-links { justify-content: center; font-size: 14px; margin: 0 0 8px; }
+.back-to-top { margin: 0 0 20px; font-size: 14px; }
+#footer div { margin-top: 2px; }
+
+.load-error { color: var(--color-accent); margin: 40px 0; }
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  #landing { flex-direction: column-reverse; align-items: stretch; gap: 20px; padding-top: 24px; }
+  .headshot { width: 72%; max-width: 280px; }
+  .landing-text { font-size: 28px; }
+  .section-heading { font-size: 28px; }
+  .news-row, .tech-row { grid-template-columns: 1fr; row-gap: 2px; }
+  .course-map-row { grid-template-columns: 1fr; row-gap: 6px; }
+  .course-map-term { flex-direction: row; gap: 8px; align-items: baseline; padding-top: 0; }
+  .course-map-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-date { text-align: left; }
+
+  /* The menu is a vertical list that stays in place; dropdowns open underneath their button. */
+  #menu { position: static; padding-top: 0; }
+  #menu .menu-list { display: block; font-size: 17px; }
+  #menu .menu-item { display: block; margin: 0; border-bottom: 1px solid var(--color-rule); }
+  #menu .menu-item:last-child { border-bottom: 0; }
+  #menu .menu-list a,
+  #menu .menu-dropdown-toggle { width: 100%; padding: 10px 4px; text-align: left; }
+  #menu .menu-dropdown-toggle { justify-content: space-between; }
+  #menu .menu-dropdown { position: static; transform: none; min-width: 0; padding: 0 0 6px; border: 0; border-radius: 0; box-shadow: none; }
+  #menu .menu-dropdown a { padding: 7px 4px 7px 20px; text-align: left; font-size: 16px; }
+  #menu .menu-item:hover, #menu .menu-item:focus-within, #menu .menu-item.is-open { border-bottom-color: var(--color-rule); }
+  #menu .menu-item:last-child:hover, #menu .menu-item:last-child.is-open { border-bottom-color: transparent; }
+  #menu .menu-item.is-current > .menu-dropdown-toggle, #menu .menu-list a[aria-current="page"] { font-weight: 500; }
+
+  /* Once the list has scrolled away, a small "Menu" bar sits at the top and opens a copy of the list. */
+  #menu.is-compact .menu-compact {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: var(--color-background);
+    box-shadow: 0 8px 8px -8px rgba(0, 0, 0, 0.18);
+  }
+  /* The bar is a thin strip with the three-line menu button on the right. */
+  .menu-compact { border-bottom: 1px solid #d5dbe1; }
+  .menu-compact-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    margin: 0 6px 0 auto;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-compact-icon-line {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-link);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  #menu.is-compact-expanded .menu-compact-icon-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #menu.is-compact-expanded .menu-compact-icon-line:nth-child(2) { opacity: 0; }
+  #menu.is-compact-expanded .menu-compact-icon-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-compact-panel { display: none; max-height: calc(100vh - 48px); overflow-y: auto; padding: 0 16px 8px; }
+  #menu.is-compact-expanded .menu-compact-panel { display: block; }
+  #menu .menu-compact-panel .menu-list { border-top: 0; }
+}

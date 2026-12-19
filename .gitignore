@@ -1,0 +1,13 @@
+# Private files the editor creates on your computer. They must never go to GitHub.
+editor/password_hash.txt
+editor/backups/
+editor/editor.log
+editor/github_excluded_repos.json
+editor/.github_excluded_repos.json.tmp
+
+# Temporary files the editor writes while saving or uploading
+site/.content.json.tmp
+site/**/.*.tmp
+
+__pycache__/
+.DS_Store

@@ -1,0 +1,380 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "role": "Computer Science Student",
+    "school": "Your University",
+    "program": "Bachelor of Science (Honours), Computer Science",
+    "specialization": "Your Specialization or Minor",
+    "expected_graduation": "April 2028",
+    "gpa": "3.90 / 4.00",
+    "headshot": "images/headshot-placeholder.svg",
+    "headshot_alt": "Headshot",
+    "links": [
+      {
+        "label": "Email: you@example.com",
+        "url": "mailto:you@example.com"
+      },
+      {
+        "label": "School Email: you@school.example.edu",
+        "url": "mailto:you@school.example.edu"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/your-github-username"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/your-profile/"
+      }
+    ],
+    "share_description": "",
+    "site_url": ""
+  },
+  "sections": [
+    {
+      "id": "news",
+      "title": "News",
+      "type": "news",
+      "menu_label": "News",
+      "items": [
+        {
+          "date": "Dec 1, 2026",
+          "text": "Started a new role as a peer tutor.",
+          "link_url": "",
+          "link_label": ""
+        },
+        {
+          "date": "Sep 3, 2026",
+          "text": "Began my second year of studies.",
+          "link_url": "",
+          "link_label": ""
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About Me",
+      "type": "about",
+      "menu_label": "About",
+      "body": "Write a short introduction here: what you study, what you build, and what you're looking for (internships, co-op, research).\n\nLeave a blank line between paragraphs.",
+      "interests_title": "Interests",
+      "items": [
+        {
+          "text": "Machine learning"
+        },
+        {
+          "text": "Web development"
+        },
+        {
+          "text": "Teaching and tutoring"
+        }
+      ]
+    },
+    {
+      "id": "current-positions",
+      "title": "Current Positions",
+      "type": "entries",
+      "menu_label": "Current Positions",
+      "menu_parent": "about",
+      "items": [
+        {
+          "title": "Peer Tutor",
+          "organization": "Learning Services, Your University",
+          "location": "City, Province",
+          "dates": "Sep 2026 – Present",
+          "bullets": [
+            "Describe what you do, with a number if you can (e.g. \"Ran weekly sessions for 10–20 students\").",
+            "Add one bullet per line in the editor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Professional Experience",
+      "type": "entries",
+      "menu_label": "Experience",
+      "dropdown_label": "Professional",
+      "items": [
+        {
+          "title": "Job Title",
+          "organization": "Company Name",
+          "location": "City, Province",
+          "dates": "May 2026 – Aug 2026",
+          "bullets": [
+            "Start each bullet with an action verb and say what changed because of your work.",
+            "Keep bullets to one or two lines."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volunteer",
+      "title": "Volunteer Experience",
+      "type": "entries",
+      "menu_label": "Volunteer",
+      "menu_parent": "experience",
+      "items": [
+        {
+          "title": "Volunteer Role",
+          "organization": "Organization Name",
+          "location": "City, Province",
+          "dates": "Jan 2025 – Present",
+          "bullets": [
+            "What you did and who it helped."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "title": "Awards & Honours",
+      "type": "entries",
+      "menu_label": "Awards & Honours",
+      "menu_parent": "about",
+      "items": [
+        {
+          "title": "Dean's List",
+          "organization": "Your University",
+          "dates": "Fall 2025, Winter 2026",
+          "description": "Awarded for a term GPA above 3.80 with a full course load."
+        }
+      ]
+    },
+    {
+      "id": "tech-stack",
+      "title": "Tech Stack",
+      "type": "tech",
+      "menu_label": "Tech Stack",
+      "menu_parent": "projects",
+      "items": [
+        {
+          "category": "Languages",
+          "items": "Python, Java, JavaScript, SQL, HTML/CSS"
+        },
+        {
+          "category": "Frameworks & Libraries",
+          "items": "NumPy, pandas, scikit-learn, Flask"
+        },
+        {
+          "category": "Tools",
+          "items": "Git, GitHub, VS Code, Netlify"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Personal & Coursework Projects",
+      "type": "entries",
+      "menu_label": "Projects",
+      "dropdown_label": "Personal & Coursework",
+      "items": [
+        {
+          "title": "Project One",
+          "organization": "Python, Flask",
+          "dates": "Nov 2026",
+          "link_url": "https://github.com/your-github-username/project-one",
+          "link_label": "GitHub repository",
+          "bullets": [
+            "One or two sentences on what it does and what you used to build it."
+          ]
+        },
+        {
+          "title": "Project Two",
+          "organization": "JavaScript, HTML, CSS",
+          "dates": "Mar 2026",
+          "link_url": "https://github.com/your-github-username/project-two",
+          "link_label": "GitHub repository",
+          "bullets": [
+            "Tip: the editor's Sync GitHub repos button can add your repos here for you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "course-map",
+      "title": "Course Map",
+      "type": "course_map",
+      "menu_label": "Course Map",
+      "menu_parent": "academics",
+      "body": "My path through the degree. Each box is a course, coloured by its status.",
+      "items": [
+        {
+          "term": "Year 1 · Fall",
+          "note": "",
+          "courses": [
+            {
+              "code": "CS 101",
+              "title": "Intro to Programming",
+              "status": "complete"
+            },
+            {
+              "code": "MATH 101",
+              "title": "Calculus I",
+              "status": "complete"
+            },
+            {
+              "code": "CS 110",
+              "title": "Discrete Math",
+              "status": "complete"
+            }
+          ]
+        },
+        {
+          "term": "Year 1 · Winter",
+          "note": "",
+          "courses": [
+            {
+              "code": "CS 102",
+              "title": "Data Structures",
+              "status": "in_progress"
+            },
+            {
+              "code": "MATH 102",
+              "title": "Linear Algebra",
+              "status": "in_progress"
+            },
+            {
+              "code": "ELEC 1XX",
+              "title": "Elective",
+              "status": "registered"
+            }
+          ]
+        },
+        {
+          "term": "Year 2 · Fall",
+          "note": "",
+          "courses": [
+            {
+              "code": "CS 201",
+              "title": "Algorithms",
+              "status": "planned"
+            },
+            {
+              "code": "CS 210",
+              "title": "Databases",
+              "status": "planned"
+            },
+            {
+              "code": "TR 100",
+              "title": "Transfer Credit",
+              "status": "transfer"
+            }
+          ]
+        }
+      ],
+      "prior_title": "Previous School (optional)",
+      "prior_note": "Program name · Years attended · Delete this part if you didn't transfer.",
+      "prior_items": [
+        {
+          "term": "Fall 2024",
+          "courses": [
+            {
+              "code": "COMP 100",
+              "title": "Programming 1",
+              "status": "complete"
+            },
+            {
+              "code": "MATH 100",
+              "title": "Functions",
+              "status": "complete"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academics",
+      "title": "Transcripts",
+      "type": "page_link",
+      "menu_label": "Academics",
+      "dropdown_position": "last",
+      "body": "Your University: Cumulative GPA 3.90 / 4.00",
+      "page": "transcript",
+      "link_label": "Click here for my unofficial transcript"
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "type": "page_link",
+      "menu_label": "Resume",
+      "body": "",
+      "page": "resume",
+      "link_label": "Click here to open my resume (PDF)"
+    }
+  ],
+  "transcript": {
+    "title": "Unofficial Transcript",
+    "documents_label": "View documented unofficial transcripts (PDF)",
+    "documents_pdf_url": "",
+    "groups": [
+      {
+        "title": "Your University",
+        "subtitle": "Bachelor of Science (Honours), Computer Science",
+        "gpa": "3.90 / 4.00",
+        "terms": [
+          {
+            "term": "Winter 2026",
+            "term_gpa": "3.95",
+            "standing": "Dean's List",
+            "courses": [
+              {
+                "code": "CS 102",
+                "title": "Data Structures",
+                "credits": "3.0",
+                "grade": "A"
+              },
+              {
+                "code": "MATH 102",
+                "title": "Linear Algebra",
+                "credits": "3.0",
+                "grade": "A+"
+              }
+            ]
+          },
+          {
+            "term": "Fall 2025",
+            "term_gpa": "3.85",
+            "standing": "Dean's List",
+            "courses": [
+              {
+                "code": "CS 101",
+                "title": "Intro to Programming",
+                "credits": "3.0",
+                "grade": "A"
+              },
+              {
+                "code": "MATH 101",
+                "title": "Calculus I",
+                "credits": "3.0",
+                "grade": "A-"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Transfer credits",
+        "subtitle": "Credited from a previous school (delete this group if it doesn't apply)",
+        "terms": [
+          {
+            "term": "From Previous School",
+            "courses": [
+              {
+                "code": "TR 100",
+                "title": "Transfer Credit",
+                "credits": "3.0",
+                "grade": "Transfer"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resume": {
+    "title": "Resume",
+    "pdf_url": "files/sample-resume.pdf"
+  },
+  "last_updated": ""
+}

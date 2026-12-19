@@ -1,0 +1,232 @@
+/* Editing overlay styles. Only used by the local editor, never published. */
+
+body.editor-active { padding-bottom: 90px; }
+
+/* Make room on the left for the ⠿ ✎ ✕ controls. */
+body.editor-active .container { max-width: 1110px; padding-left: 110px; }
+
+body.editor-active [data-item-index] { position: relative; }
+
+/* While editing, stack the course map so every row and course has room for its controls on the left. */
+body.editor-active .course-map-row { display: block; }
+body.editor-active .course-map-term { flex-direction: row; gap: 8px; padding: 0 0 6px; }
+body.editor-active .course-map-courses { display: block; }
+body.editor-active .course-map-course { margin: 0 0 4px; }
+
+/* While editing, keep the menu in place so its "Edit menu" button doesn't follow you down the page. */
+body.editor-active #menu { position: static; box-shadow: none; }
+body.editor-active .menu-compact { display: none !important; }
+
+/* Show inline lists (contact links) one per line while editing so each gets its own controls. */
+body.editor-active #landing .contact-links { display: block; }
+body.editor-active #landing .contact-links li { margin: 4px 0; }
+body.editor-active #landing .contact-links li::after { content: none; }
+
+.editor-controls {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 8px);
+  display: flex;
+  gap: 2px;
+  opacity: 0.35;
+  transition: opacity 0.15s;
+  z-index: 5;
+  font-size: 14px;
+}
+
+[data-item-index]:hover > .editor-controls,
+.editor-controls:focus-within { opacity: 1; }
+
+.editor-controls button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #34495e;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.editor-controls button:hover { border-color: #34495e; }
+.editor-controls .editor-delete-button:hover { border-color: #ad0940; color: #ad0940; }
+
+.editor-drag-handle { cursor: grab !important; touch-action: none; }
+
+.editor-controls-cell { width: 1%; white-space: nowrap; }
+.editor-controls-cell .editor-controls { position: static; opacity: 1; }
+
+.editor-dragging {
+  z-index: 20;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0.9;
+}
+
+body.editor-is-dragging,
+body.editor-is-dragging * { cursor: grabbing !important; user-select: none; }
+
+.editor-drop-indicator {
+  position: absolute;
+  height: 3px;
+  border-radius: 2px;
+  background: #ad0940;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.editor-add-button {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 4px 10px;
+  border: 1px dashed #aaaaaa;
+  border-radius: 4px;
+  background: none;
+  color: #34495e;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editor-add-button:hover { border-color: #34495e; border-style: solid; }
+
+.editor-inline-button {
+  margin: 8px 0;
+  padding: 5px 12px;
+  border: 1px solid #34495e;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #34495e;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editor-inline-button:hover { background: #34495e; color: #ffffff; }
+.headshot .editor-inline-button { display: block; width: 100%; }
+.editor-menu-actions { text-align: center; }
+
+/* Bottom toolbar */
+.editor-toolbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #34495e;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.editor-status { margin-right: auto; }
+
+/* Editor / Public view switch: a two-part pill with the active side highlighted. */
+.editor-toolbar button.editor-view-switch { display: inline-flex; padding: 0; overflow: hidden; }
+.editor-view-switch span { padding: 6px 12px; }
+.editor-view-switch[aria-checked="false"] span:first-child,
+.editor-view-switch[aria-checked="true"] span:last-child { background: #ad0940; color: #ffffff; }
+
+/* In public view the page looks like the live site, but the bottom bar keeps all its buttons
+   (Edit header, Discard changes, Save, Disconnect). Leave room so the bar doesn't cover the footer. */
+body.editor-public-view { padding-bottom: 90px; }
+.editor-status.editor-unsaved { color: #ffd479; }
+
+.editor-toolbar button,
+.editor-dialog button {
+  padding: 6px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #212529;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editor-toolbar button:disabled,
+.editor-dialog button:disabled { opacity: 0.5; cursor: default; }
+
+button.editor-primary { background: #ad0940; border-color: #ad0940; color: #ffffff; }
+
+/* Dialogs */
+dialog.editor-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+dialog.editor-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+
+.editor-dialog form { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.editor-dialog h2 { margin: 0 0 4px; font-size: 20px; font-weight: 500; color: #34495e; }
+.editor-dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #34495e; }
+
+.editor-dialog input,
+.editor-dialog textarea,
+.editor-dialog select {
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 15px;
+  color: #212529;
+}
+
+.editor-dialog textarea { resize: vertical; }
+.editor-dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.editor-hint { font-size: 12px; color: #888888; margin: 0; }
+.editor-error { min-height: 1em; font-size: 14px; color: #ad0940; }
+
+/* "Sync GitHub repos" button: a small bubble on its top-right corner counts repos not on the page yet. */
+.editor-toolbar button.editor-sync-button { position: relative; }
+.editor-sync-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #34495e;
+  border-radius: 10px;
+  background: #ad0940;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+.editor-sync-badge-error { background: #b26a00; }
+
+/* Sync GitHub repos dialog */
+dialog.editor-github-dialog { width: min(720px, calc(100vw - 32px)); }
+.editor-github-body p { margin: 0 0 8px; }
+.editor-github-empty { color: #34495e; }
+.editor-repo-list { list-style: none; margin: 0; padding: 0; max-height: 52vh; overflow-y: auto; border-top: 1px solid #eeeeee; }
+.editor-repo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 10px 2px; border-bottom: 1px solid #eeeeee; }
+.editor-repo-info { min-width: 0; }
+.editor-repo-name { font-weight: 700; color: #2e78b7; word-break: break-word; }
+.editor-repo-meta { display: block; font-size: 12px; color: #888888; }
+.editor-repo-description { margin: 4px 0 0 !important; font-size: 14px; color: #555555; }
+.editor-repo-choices { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
+.editor-dialog .editor-repo-choices label { flex-direction: row; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.editor-repo-choices input { margin: 0; }
+.editor-hidden-repos { margin-top: 12px; font-size: 14px; color: #34495e; }
+.editor-hidden-repos summary { cursor: pointer; margin-bottom: 6px; }
+.editor-dialog-buttons-start { margin-right: auto; }
+
+@media (max-width: 560px) {
+  .editor-repo { flex-direction: column; gap: 6px; }
+}
